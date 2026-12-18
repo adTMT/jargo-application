@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071a2e;
+  --color-navy-900: #0b2541;
+  --color-navy-800: #123553;
+  --color-navy-700: #1d4b6d;
+  --color-green-700: #0e8a5a;
+  --color-green-600: #13a86f;
+  --color-green-500: #24c787;
+  --color-green-400: #4ed9a2;
+  --color-green-100: #dcf8ed;
+  --color-green-50: #effbf6;
+  --color-ink: #13293d;
+  --color-muted: #5f7286;
+  --color-line: #e3e9ed;
+  --color-canvas: #f4f7f6;
+  --color-surface: #ffffff;
+  --color-amber-50: #fff8e6;
+  --color-amber-100: #fff1cc;
+  --color-amber-700: #9a6a00;
+  --color-red-50: #fff1f0;
+  --color-red-600: #c8372d;
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-dm-sans), system-ui, sans-serif;
+
+  --radius-card: 18px;
+  --shadow-card: 0 1px 2px #0921370a, 0 4px 14px #0921370d;
+  --shadow-pop: 0 24px 70px #05182a29;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Pressable things shrink a touch so the UI feels like it heard you. */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Dialogs: fade + slight scale from centre. Exit is faster than enter. */
+dialog.sheet {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+dialog.sheet:not([open]) {
+  opacity: 0;
+  transform: scale(0.96);
+  transition-duration: 140ms;
+}
+@starting-style {
+  dialog.sheet[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(7 26 46 / 0.45);
+  transition:
+    opacity 200ms ease,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+  opacity: 1;
+}
+dialog.sheet:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  dialog.sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* New items fade up once; never on every re-render. */
+.enter {
+  animation: enter 260ms var(--ease-out) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #eef2f1 0%, #f7f9f8 50%, #eef2f1 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  dialog.sheet,
+  .press {
+    animation: none;
+    transform: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
